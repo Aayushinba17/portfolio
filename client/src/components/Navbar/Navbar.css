@@ -1,0 +1,166 @@
+/* components/Navbar/Navbar.css */
+@import '../../styles/variables.css';
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--section-px);
+  background: rgba(250, 246, 240, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color var(--duration) var(--ease-out),
+    box-shadow   var(--duration) var(--ease-out);
+}
+
+.navbar--scrolled {
+  border-bottom-color: var(--beige-mid);
+  box-shadow: 0 2px 24px rgba(42, 31, 20, 0.06);
+}
+
+/* ── Logo ─────────────────────────────────────────── */
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.nav-logo__dot { color: var(--accent); }
+
+/* ── Desktop links ────────────────────────────────── */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  list-style: none;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  position: relative;
+  padding-bottom: 2px;
+  transition: color var(--duration) var(--ease-out);
+}
+
+/* Underline indicator */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width var(--duration) var(--ease-out);
+}
+
+.nav-link:hover           { color: var(--ink); }
+.nav-link:hover::after    { width: 100%; }
+.nav-link--active         { color: var(--ink); }
+.nav-link--active::after  { width: 100%; }
+
+/* ── CTA ──────────────────────────────────────────── */
+.nav-cta {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--brown-dark);
+  text-decoration: none;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--duration);
+}
+.nav-cta:hover { background: var(--accent); }
+
+/* ── Hamburger (mobile only) ──────────────────────── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--ink);
+  transition: transform var(--duration) var(--ease-out), opacity var(--duration);
+  transform-origin: center;
+}
+
+/* Animated X */
+.nav-hamburger--open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger--open span:nth-child(2) { opacity: 0; }
+.nav-hamburger--open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── Mobile drawer ────────────────────────────────── */
+.nav-drawer {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 6rem 2rem 3rem;
+  background: var(--cream);
+  border-bottom: 1px solid var(--beige-mid);
+  flex-direction: column;
+  gap: 0;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+  z-index: 99;
+}
+
+.nav-drawer--open {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.nav-drawer__link {
+  text-decoration: none;
+  font-size: 1.6rem;
+  font-family: var(--font-display);
+  font-weight: 300;
+  color: var(--ink);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--beige-mid);
+  transition: color var(--duration);
+}
+.nav-drawer__link:hover { color: var(--accent); }
+
+.nav-drawer__cta {
+  margin-top: 2rem;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--ink);
+  text-decoration: none;
+  padding: 0.9rem 1.8rem;
+  width: fit-content;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 900px) {
+  .navbar       { padding: 1.2rem 2rem; }
+  .nav-links    { display: none; }
+  .nav-cta      { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-drawer   { display: flex; }
+}

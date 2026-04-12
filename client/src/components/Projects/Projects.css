@@ -1,0 +1,134 @@
+/* components/Projects/Projects.css */
+@import '../../styles/variables.css';
+
+#projects {
+  background: var(--beige);
+  border-top: var(--border);
+}
+
+/* ── Section header ───────────────────────────────── */
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+  gap: 2rem;
+}
+
+.projects-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-top: 0.5rem;
+}
+.projects-title em { font-style: italic; color: var(--accent); }
+
+.projects-subtitle {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  max-width: 220px;
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* ── Grid ─────────────────────────────────────────── */
+/* 1.5px gap gives the appearance of a fine grid line */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5px;
+  background: var(--sand);   /* the "grid line" colour */
+}
+
+/* ── Card ─────────────────────────────────────────── */
+.project-card {
+  background: var(--cream);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--duration) var(--ease-out);
+}
+.project-card:hover { background: var(--beige-mid); }
+
+/* Ghost number (top-right corner) */
+.project-card__num {
+  position: absolute;
+  top: 1.5rem; right: 2rem;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--beige-mid);
+  line-height: 1;
+  transition: color var(--duration) var(--ease-out);
+  user-select: none;
+}
+.project-card:hover .project-card__num { color: var(--sand); }
+
+/* Tags */
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin-bottom: 1.2rem;
+}
+
+.project-card__tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--beige);
+  color: var(--ink-mid);
+  padding: 0.25rem 0.65rem;
+  border: var(--border);
+}
+
+/* Title */
+.project-card__title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+
+/* Description */
+.project-card__desc {
+  font-size: 0.88rem;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  margin-bottom: 1.8rem;
+}
+
+/* Link */
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-light);
+  padding-bottom: 2px;
+  transition:
+    color        var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out);
+}
+.project-card__link:hover {
+  color:        var(--brown-dark);
+  border-color: var(--brown-dark);
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 900px) {
+  .projects-header  { flex-direction: column; align-items: flex-start; }
+  .projects-subtitle { text-align: left; max-width: 100%; }
+  .projects-grid    { grid-template-columns: 1fr; }
+}

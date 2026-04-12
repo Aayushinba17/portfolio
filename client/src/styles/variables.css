@@ -1,0 +1,52 @@
+/* styles/variables.css */
+/* ─── Design token layer — every other CSS file imports this ─────────────── */
+
+:root {
+  /* Palette */
+  --cream:        #faf6f0;
+  --beige:        #f0e8d8;
+  --beige-mid:    #e8dbc8;
+  --sand:         #d4c4a8;
+  --brown:        #8b6a4a;
+  --brown-dark:   #5c4433;
+  --brown-light:  #c4a882;
+  --ink:          #2a1f14;
+  --ink-mid:      #5a4a38;
+  --ink-light:    #9a8878;
+  --accent:       #c8713a;
+  --accent-light: #e8a878;
+  --white:        #ffffff;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  0.4rem;
+  --space-sm:  0.8rem;
+  --space-md:  1.5rem;
+  --space-lg:  3rem;
+  --space-xl:  5rem;
+  --space-2xl: 7rem;
+
+  /* Layout */
+  --section-px:     4rem;
+  --section-py:     7rem;
+  --nav-height:     5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration: 0.3s;
+
+  /* Borders */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --border:    1px solid var(--beige-mid);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-px: 2rem;
+    --section-py: 5rem;
+  }
+}
