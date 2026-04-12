@@ -127,11 +127,25 @@ export const CONTACT = {
       icon: 'github',
     },
     {
-      id: 'twitter',
-      label: 'Twitter / X',
-      display: '@Aayushi',
-      href: 'https://x.com/Aayushinba07',
-      icon: 'twitter',
+      id: 'codechef',
+      icon: 'codechef',
+      label: 'CodeChef',
+      display: 'codechef.com/users/many_gnats_29',
+      href: 'https://www.codechef.com/users/many_gnats_29'
+    },
+    {
+      id: 'codeforces',
+      icon: 'codeforces',
+      label: 'Codeforces',
+      display: 'codeforces.com/profile/aayushi_coder_17',
+      href: 'https://codeforces.com/profile/aayushi_coder_17'
+    },
+    {
+      id: 'leetcode',
+      icon: 'leetcode',
+      label: 'LeetCode',
+      display: 'leetcode.com/Aayushi71',
+      href: 'https://leetcode.com/Aayushi71/'
     },
     {
       id: 'email',
@@ -145,6 +159,6 @@ export const CONTACT = {
 
 export const FOOTER = {
   // brand: 'YN.',
-  copy: '© 2026 Aayushi. Crafted with care.',
+  copy: '© 2026 Aayushi. Crafted with love.',
   stack: 'Built with React · Node · MongoDB',
 };

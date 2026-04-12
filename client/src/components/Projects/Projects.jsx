@@ -21,9 +21,6 @@ export default function Projects() {
             Selected<br /><em>projects</em>
           </h2>
         </div>
-        <p className="projects-subtitle">
-          A selection of things I've shipped — click any card to explore.
-        </p>
       </div>
 
       {/* Grid */}
