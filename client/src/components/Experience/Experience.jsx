@@ -1,9 +1,5 @@
 // components/Experience/Experience.jsx
-// ─── Section shell: composes ExperienceItem atoms ────────────────────────────
-// Open/Closed: add new entries in data.js — this file never changes.
-
 import React from 'react';
-import SectionLabel    from '../common/SectionLabel';
 import ExperienceItem  from './ExperienceItem';
 import { EXPERIENCES } from '../../constants/data';
 import { useScrollFade } from '../../hooks/useScrollFade';
@@ -14,22 +10,26 @@ export default function Experience() {
 
   return (
     <section id="experience" ref={ref}>
-      <div className="exp-layout">
-        <div className="exp-intro fade-up">
-          <SectionLabel>Experience</SectionLabel>
-          <h2 className="section-title">
-            Where I've<br /><em>contributed</em>
-          </h2>
-          <p className="exp-intro-text">
-            A timeline of my roles, clubs, and contributions — each one shaping
-            how I think about building software.
-          </p>
-        </div>
+      <div className="exp-inner">
+        <p className="section-num">02 — Experience</p>
 
-        <div className="exp-list">
-          {EXPERIENCES.map((item, i) => (
-            <ExperienceItem key={item.id} item={item} index={i} />
-          ))}
+        <div className="exp-layout">
+          <div className="exp-intro fade-up">
+            <h2 className="section-title">
+              Where I've<br />
+              <span className="accent">Contributed</span>
+            </h2>
+            <p className="exp-intro-text">
+              A timeline of my roles, mentorships, and clubs — each one shaping
+              how I think about building great software.
+            </p>
+          </div>
+
+          <div className="exp-list">
+            {EXPERIENCES.map((item, i) => (
+              <ExperienceItem key={item.id} item={item} index={i} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

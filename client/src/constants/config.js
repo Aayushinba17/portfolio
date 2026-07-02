@@ -20,7 +20,7 @@ const config = {
       { label: 'Projects',   href: '#projects'   },
       { label: 'Contact',    href: '#contact'    },
     ],
-    cta: { label: 'Resume ↓', href: '/resume.pdf' },
+    cta: { label: 'Resume ↓', href: '/Aayushi_Resume.pdf' },
   },
 };
 

@@ -2,28 +2,50 @@
 @import '../../styles/variables.css';
 
 .footer {
-  background: var(--brown-dark);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
   padding: 2rem var(--section-px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  position: relative;
+}
+
+/* Gradient line at the very top */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--gradient-accent);
+  opacity: 0.3;
 }
 
 .footer__brand {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: rgba(240, 232, 216, 0.55);
-  letter-spacing: 0.02em;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
   flex-shrink: 0;
 }
 
-.footer__copy,
+.footer__copy {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
 .footer__stack {
-  font-size: 0.75rem;
-  color: rgba(240, 232, 216, 0.38);
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
 }
 
 /* ── Responsive ───────────────────────────────────── */
@@ -33,6 +55,6 @@
     align-items: center;
     text-align: center;
     gap: 0.5rem;
-    padding: 2rem;
+    padding: 2rem 1.5rem;
   }
 }

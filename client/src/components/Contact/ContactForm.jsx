@@ -1,104 +1,14 @@
-// // components/Contact/ContactForm.jsx
-// // ─── Single Responsibility: PURE form UI — zero business logic here ───────────
-// // All logic lives in useContactForm hook (SRP, DIP).
-
-// import React from 'react';
-// import Button           from '../common/Button';
-// import { useContactForm } from '../../hooks/useContactForm';
-// import { CONTACT }       from '../../constants/data';
-
-// export default function ContactForm() {
-//   const { fields, status, handleChange, handleSubmit } = useContactForm();
-
-//   const isLoading = status.type === 'loading';
-
-//   return (
-//     <form className="contact-form fade-up" onSubmit={handleSubmit} noValidate>
-
-//       {/* Row: Name + Email */}
-//       <div className="form-row">
-//         <div className="form-group">
-//           <label htmlFor="from_name">Name</label>
-//           <input
-//             id="from_name"
-//             name="from_name"
-//             type="text"
-//             placeholder="Enter your name"
-//             value={fields.from_name}
-//             onChange={handleChange}
-//           />
-//         </div>
-//         <div className="form-group">
-//           <label htmlFor="from_email">Email</label>
-//           <input
-//             id="from_email"
-//             name="from_email"
-//             type="email"
-//             placeholder="Enter your email"
-//             value={fields.from_email}
-//             onChange={handleChange}
-//           />
-//         </div>
-//       </div>
-
-//       {/* Subject */}
-//       <div className="form-group">
-//         <label htmlFor="subject">Subject</label>
-//         <select
-//           id="subject"
-//           name="subject"
-//           value={fields.subject}
-//           onChange={handleChange}
-//         >
-//           <option value="" disabled>Select a topic...</option>
-//           {CONTACT.subjectOptions.map((opt) => (
-//             <option key={opt} value={opt}>{opt}</option>
-//           ))}
-//         </select>
-//       </div>
-
-//       {/* Message */}
-//       <div className="form-group">
-//         <label htmlFor="message">Message</label>
-//         <textarea
-//           id="message"
-//           name="message"
-//           rows={6}
-//           placeholder="Tell me about your idea or opportunity..."
-//           value={fields.message}
-//           onChange={handleChange}
-//         />
-//       </div>
-
-//       {/* Submit row */}
-//       <div className="form-submit">
-//         <Button variant="send" disabled={isLoading} type="submit">
-//           {isLoading ? 'Sending…' : 'Send Message →'}
-//         </Button>
-//         {/* <span className="form-note">I usually reply within 24 hours.</span> */}
-//       </div>
-
-//       {/* Status message */}
-//       {status.type !== 'idle' && status.type !== 'loading' && (
-//         <p className={`form-status ${status.type}`}>{status.message}</p>
-//       )}
-//     </form>
-//   );
-// }
-
-
-// src/components/Contact/ContactForm.jsx
+// components/Contact/ContactForm.jsx
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import Button from '../common/Button';
 import { CONTACT } from '../../constants/data';
 
 export default function ContactForm() {
   const [fields, setFields] = useState({
-    from_name: '',
+    from_name:  '',
     from_email: '',
-    subject: '',
-    message: '',
+    subject:    '',
+    message:    '',
   });
 
   const [status, setStatus] = useState({ type: 'idle', message: '' });
@@ -111,7 +21,6 @@ export default function ContactForm() {
     e.preventDefault();
     setStatus({ type: 'loading' });
 
-    // Basic validation
     if (!fields.from_name || !fields.from_email || !fields.subject || !fields.message) {
       setStatus({ type: 'error', message: 'Please fill in all fields.' });
       return;
@@ -119,55 +28,55 @@ export default function ContactForm() {
 
     try {
       await emailjs.send(
-        'service_17',           // ← Replace with your EmailJS Service ID
-        'template_ph186jf',          // ← Replace with your EmailJS Template ID
+        'service_17',
+        'template_ph186jf',
         {
-          from_name: fields.from_name,
+          from_name:  fields.from_name,
           from_email: fields.from_email,
-          subject: fields.subject,
-          message: fields.message,
+          subject:    fields.subject,
+          message:    fields.message,
         },
-        'rUm1rp_QuBWlvxkmt'            // ← Replace with your EmailJS Public Key
+        'rUm1rp_QuBWlvxkmt'
       );
 
       setStatus({
-        type: 'success',
-        message: '✓ Message sent successfully! I will reply soon.',
+        type:    'success',
+        message: '✓ Message sent! I\'ll get back to you soon.',
       });
-
-      // Clear form
       setFields({ from_name: '', from_email: '', subject: '', message: '' });
     } catch (error) {
       console.error('EmailJS error:', error);
       setStatus({
-        type: 'error',
-        message: 'Failed to send message. Please try again or email me directly.',
+        type:    'error',
+        message: 'Something went wrong. Please email me directly at aayushinba07@gmail.com',
       });
     }
   };
 
   return (
-    <form className="contact-form fade-up" onSubmit={handleSubmit} noValidate>
+    <form className="contact-form fade-up delay-2" onSubmit={handleSubmit} noValidate>
+      <h3>Send a Message</h3>
+
       <div className="form-row">
         <div className="form-group">
-          <label htmlFor="from_name">Name</label>
+          <label htmlFor="from_name">Your Name</label>
           <input
             id="from_name"
             name="from_name"
             type="text"
-            placeholder="Enter your name"
+            placeholder="John Doe"
             value={fields.from_name}
             onChange={handleChange}
             required
           />
         </div>
         <div className="form-group">
-          <label htmlFor="from_email">Email</label>
+          <label htmlFor="from_email">Your Email</label>
           <input
             id="from_email"
             name="from_email"
             type="email"
-            placeholder="Enter your email"
+            placeholder="john@company.com"
             value={fields.from_email}
             onChange={handleChange}
             required
@@ -176,7 +85,7 @@ export default function ContactForm() {
       </div>
 
       <div className="form-group">
-        <label htmlFor="subject">Subject</label>
+        <label htmlFor="subject">What's this about?</label>
         <select
           id="subject"
           name="subject"
@@ -196,8 +105,8 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
-          rows={6}
-          placeholder="Tell me about your idea or opportunity..."
+          rows={5}
+          placeholder="Tell me about your project or opportunity..."
           value={fields.message}
           onChange={handleChange}
           required
@@ -205,9 +114,10 @@ export default function ContactForm() {
       </div>
 
       <div className="form-submit">
-        <Button variant="send" disabled={status.type === 'loading'} type="submit">
+        <button className="btn-send" disabled={status.type === 'loading'} type="submit">
           {status.type === 'loading' ? 'Sending…' : 'Send Message →'}
-        </Button>
+        </button>
+        <span className="form-note">Usually replies within 24h</span>
       </div>
 
       {status.type !== 'idle' && status.type !== 'loading' && (

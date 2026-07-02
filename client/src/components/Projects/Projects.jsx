@@ -1,8 +1,5 @@
 // components/Projects/Projects.jsx
-// ─── Section shell: maps PROJECTS[] → ProjectCard atoms ──────────────────────
-
 import React from 'react';
-import SectionLabel    from '../common/SectionLabel';
 import ProjectCard     from './ProjectCard';
 import { PROJECTS }    from '../../constants/data';
 import { useScrollFade } from '../../hooks/useScrollFade';
@@ -13,21 +10,33 @@ export default function Projects() {
 
   return (
     <section id="projects" ref={ref}>
-      {/* Header row */}
-      <div className="projects-header">
-        <div>
-          <SectionLabel>Work</SectionLabel>
-          <h2 className="projects-title">
-            Selected<br /><em>projects</em>
-          </h2>
-        </div>
-      </div>
+      <div className="projects-inner">
+        <p className="section-num">03 — Projects</p>
 
-      {/* Grid */}
-      <div className="projects-grid">
-        {PROJECTS.map((project, i) => (
-          <ProjectCard key={project.id} project={project} index={i} />
-        ))}
+        {/* Header row */}
+        <div className="projects-header">
+          <div>
+            <h2 className="projects-title">
+              Selected<br />
+              <span className="accent">Works</span>
+            </h2>
+          </div>
+          <a
+            href="https://github.com/Aayushinba17"
+            className="projects-github-link"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View All on GitHub ↗
+          </a>
+        </div>
+
+        {/* Grid */}
+        <div className="projects-grid">
+          {PROJECTS.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} />
+          ))}
+        </div>
       </div>
     </section>
   );
