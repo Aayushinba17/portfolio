@@ -1,51 +1,40 @@
-// components/Projects/ProjectCard.jsx
-import React from 'react';
+import React, { useState } from 'react';
+import Icon from '../common/Icon';
+import DiagramIcon from './DiagramIcon';
 
-export default function ProjectCard({ project, index }) {
-  const { num, year, tags, tagline, title, desc, link, github } = project;
-  const delayClass = `delay-${Math.min(index % 4 + 1, 4)}`;
-
+export default function ProjectCard({ project }) {
+  const [selected, setSelected] = useState(0);
+  const { id, title, category, tags, desc, github, demo, steps } = project;
   return (
-    <article className={`project-card fade-up ${delayClass}`}>
-      {/* Ghost number */}
-      <span className="project-card__num" aria-hidden="true">{num}</span>
-
-      {/* Year */}
-      {year && <p className="project-card__year">{year}</p>}
-
-      {/* Tags */}
-      <ul className="project-card__tags" aria-label="Technologies used">
-        {tags.map((tag) => (
-          <li key={tag} className="project-card__tag">{tag}</li>
-        ))}
-      </ul>
-
-      {/* Tagline */}
-      {tagline && <p className="project-card__tagline">{tagline}</p>}
-
-      {/* Title */}
-      <h3 className="project-card__title">{title}</h3>
-
-      {/* Description */}
-      <p className="project-card__desc">{desc}</p>
-
-      {/* Footer links */}
-      <div className="project-card__footer">
-        {link && link !== '#' && (
-          <a href={link} className="project-card__link" target="_blank" rel="noreferrer">
-            View Project ↗
+    <article className={`project ${id}`}>
+      <div className="project-copy">
+        <p className="category">{category}</p>
+        <h3>{title}</h3>
+        <p className="description">{desc}</p>
+        <ul className="stack" aria-label="Technologies">
+          {tags.map(tag => <li key={tag}>{tag}</li>)}
+        </ul>
+        <div className="project-links">
+          <a href={github} target="_blank" rel="noreferrer">
+            <Icon name="github" size={19} /> Source code <Icon name="external" size={15} />
           </a>
-        )}
-        {github && github !== '#' && (
-          <a href={github} className="project-card__link" target="_blank" rel="noreferrer">
-            GitHub →
-          </a>
-        )}
-        {(!link || link === '#') && (!github || github === '#') && (
-          <span className="project-card__link" style={{ opacity: 0.4, cursor: 'default' }}>
-            Coming Soon
-          </span>
-        )}
+          {demo && <a href={demo} target="_blank" rel="noreferrer">
+            Live demo <Icon name="external" size={15} />
+          </a>}
+        </div>
+      </div>
+      <div className="diagram">
+        <div className="diagram-steps" role="group" aria-label={title + ' architecture'}>
+          {steps.map(([name], index) => (
+            <button key={name} aria-pressed={index === selected} onClick={() => setSelected(index)}>
+              <span className="node"><DiagramIcon project={id} index={index} /></span>
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="detail" aria-live="polite">
+          <p key={selected}>{steps[selected][1]}</p>
+        </div>
       </div>
     </article>
   );

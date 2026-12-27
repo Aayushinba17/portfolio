@@ -1,84 +1,18 @@
-/* styles/variables.css */
-/* ─── Design token layer — every other CSS file imports this ─────────────── */
-
 :root {
-  /* ── Dark Theme Palette ─────────────────────────────── */
-  --bg-base:      #0A0A0F;       /* near-black base */
-  --bg-surface:   #111118;       /* slightly lifted surface */
-  --bg-card:      #16161f;       /* card backgrounds */
-  --bg-elevated:  #1c1c2a;       /* elevated elements */
-
-  /* Violet/Purple accent system */
-  --violet:       #7C3AED;       /* primary violet */
-  --violet-mid:   #9333EA;       /* mid violet */
-  --violet-light: #A855F7;       /* lighter violet */
-  --pink:         #E879F9;       /* hot pink accent */
-  --pink-light:   #F0ABFC;       /* light pink */
-
-  /* Gradient shortcuts */
-  --gradient-accent: linear-gradient(135deg, #7C3AED 0%, #E879F9 100%);
-  --gradient-text:   linear-gradient(135deg, #A855F7 0%, #F0ABFC 60%, #E879F9 100%);
-  --gradient-glow:   radial-gradient(ellipse at center, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
-  --gradient-hero:   radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
-
-  /* Text colors */
-  --text-primary:   #F0EFF5;     /* near-white */
-  --text-secondary: #A09BB8;     /* muted purple-tinted */
-  --text-muted:     #6B6488;     /* very muted */
-  --text-accent:    #C084FC;     /* accent text */
-
-  /* Border colors */
-  --border-subtle:  rgba(124, 58, 237, 0.15);
-  --border-mid:     rgba(124, 58, 237, 0.3);
-  --border-bright:  rgba(168, 85, 247, 0.5);
-
-  /* ── Typography ─────────────────────────────────────── */
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-  --font-body:    'Inter', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
-
-  /* ── Spacing scale ───────────────────────────────────── */
-  --space-xs:  0.4rem;
-  --space-sm:  0.8rem;
-  --space-md:  1.5rem;
-  --space-lg:  3rem;
-  --space-xl:  5rem;
-  --space-2xl: 7rem;
-
-  /* ── Layout ──────────────────────────────────────────── */
-  --section-px:   5rem;
-  --section-py:   7rem;
-  --nav-height:   4.5rem;
-  --max-width:    1200px;
-
-  /* ── Motion ──────────────────────────────────────────── */
-  --ease-out:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --duration:  0.3s;
-  --duration-slow: 0.6s;
-
-  /* ── Borders & Radius ────────────────────────────────── */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-full: 9999px;
-
-  /* ── Shadows ─────────────────────────────────────────── */
-  --shadow-card:  0 4px 24px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.2);
-  --shadow-glow:  0 0 30px rgba(124, 58, 237, 0.3);
-  --shadow-glow-pink: 0 0 30px rgba(232, 121, 249, 0.25);
+  --paper: #faf9f6;
+  --ink: #1b1b19;
+  --muted: #555550;
+  --line: #dddcd7;
+  --orange: #ff5625;
+  --accent: #bd360e;
+  --mono: 'JetBrains Mono', 'Consolas', monospace;
+  --width: min(1190px, 86%);
+  --nav-height: 76px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   :root {
-    --section-px: 1.5rem;
-    --section-py: 4rem;
-  }
-}
-
-@media (max-width: 480px) {
-  :root {
-    --section-px: 1.2rem;
-    --section-py: 3rem;
+    --width: 89%;
+    --nav-height: 66px;
   }
 }

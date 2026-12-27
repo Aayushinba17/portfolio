@@ -54,29 +54,28 @@ export default function ContactForm() {
   };
 
   return (
-    <form className="contact-form fade-up delay-2" onSubmit={handleSubmit} noValidate>
-      <h3>Send a Message</h3>
+    <form className="contact-form" onSubmit={handleSubmit}>
 
       <div className="form-row">
         <div className="form-group">
-          <label htmlFor="from_name">Your Name</label>
+          <label htmlFor="from_name">Your name</label>
           <input
             id="from_name"
             name="from_name"
             type="text"
-            placeholder="John Doe"
+            autoComplete="name"
             value={fields.from_name}
             onChange={handleChange}
             required
           />
         </div>
         <div className="form-group">
-          <label htmlFor="from_email">Your Email</label>
+          <label htmlFor="from_email">Your email</label>
           <input
             id="from_email"
             name="from_email"
             type="email"
-            placeholder="john@company.com"
+            autoComplete="email"
             value={fields.from_email}
             onChange={handleChange}
             required
@@ -114,14 +113,13 @@ export default function ContactForm() {
       </div>
 
       <div className="form-submit">
-        <button className="btn-send" disabled={status.type === 'loading'} type="submit">
-          {status.type === 'loading' ? 'Sending…' : 'Send Message →'}
+        <button className="button" disabled={status.type === 'loading'} type="submit">
+          {status.type === 'loading' ? 'Sending…' : 'Send message →'}
         </button>
-        <span className="form-note">Usually replies within 24h</span>
       </div>
 
       {status.type !== 'idle' && status.type !== 'loading' && (
-        <p className={`form-status ${status.type}`}>{status.message}</p>
+        <p role="status" className={`form-status ${status.type}`}>{status.message}</p>
       )}
     </form>
   );

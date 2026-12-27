@@ -15,12 +15,12 @@ const config = {
   nav: {
     links: [
       { label: 'Home',       href: '#home'       },
-      { label: 'About',      href: '#about'      },
-      { label: 'Experience', href: '#experience' },
       { label: 'Projects',   href: '#projects'   },
+      { label: 'Experience', href: '#experience' },
+      { label: 'About',      href: '#about'      },
       { label: 'Contact',    href: '#contact'    },
     ],
-    cta: { label: 'Resume ↓', href: '/Aayushi_Resume.pdf' },
+    cta: { label: 'Resume', href: '/Aayushi_Resume.pdf' },
   },
 };
 
