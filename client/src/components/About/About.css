@@ -1,5 +1,140 @@
-.about-text p { color: var(--muted); margin-bottom: 18px; }
-.about-text h3 { margin: 28px 0 10px; }
-.profiles { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-.profiles a { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; }
-.about-text .tools { font: 14px/1.85 var(--mono); }
+.about-intro, .tech-stack, .coding-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 60px);
+}
+.about-intro { margin-top: 28px; align-items: start; }
+.about-text p, .education p, .tech-detail p { color: var(--muted); }
+.about-text p + p { margin-top: 14px; }
+.education { padding-left: 26px; border-left: 2px solid var(--orange); }
+.education p:first-child, .coding-heading time { font: 13px/1.6 var(--mono); }
+.education h3 { margin: 8px 0 5px; font-size: 25px; }
+.about-block { margin-top: 50px; padding-top: 36px; border-top: 1px solid var(--line); }
+.about-block h3 { font-size: clamp(24px, 2vw, 30px); }
+.tech-stack, .coding-grid { margin-top: 24px; }
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.tech-grid button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 15px 2px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color .2s, background-color .2s;
+}
+.tech-grid img { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.tech-grid button:hover img, .tech-grid button[aria-pressed="true"] img {
+  transform: translateY(-3px) scale(1.1);
+}
+.tech-grid button:hover { border-color: #aaa9a0; }
+.tech-grid button[aria-pressed="true"] { background: #fff4ed; border-color: var(--orange); }
+.tech-detail {
+  display: grid;
+  align-items: center;
+  background: radial-gradient(#d5d3cb .85px, transparent 1.15px) center / 18px 18px, var(--paper);
+  padding: clamp(22px, 3vw, 44px);
+  border-radius: 8px;
+}
+.tech-detail > div { animation: tech-switch .3s ease-out; }
+@keyframes tech-switch { from { opacity: 0; transform: translateY(8px); } }
+.tech-detail h4 { font-size: 28px; letter-spacing: -.035em; }
+.tech-detail p { margin: 8px 0 20px; max-width: 46ch; }
+.tech-links { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+.tech-links a, .profile-link, .codechef {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tech-links img { width: 48px; aspect-ratio: 1.5; object-fit: cover; border-radius: 4px; }
+.tech-links svg, .profile-link svg { transition: transform .2s; }
+.tech-links a:hover svg, .profile-link:hover svg { transform: translateY(-3px); }
+.coding-heading, .metrics, .difficulty-labels, .contest-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.coding-heading time { color: var(--muted); }
+.coding-card { padding: 24px; border: 1px solid var(--line); border-radius: 8px; }
+.profile-link { font-size: 18px; }
+.metrics { margin-block: 20px 26px; color: var(--muted); font-size: 13px; }
+.metrics strong { display: block; font-size: clamp(27px, 2.4vw, 36px); letter-spacing: -.045em; color: var(--ink); }
+.difficulty-bar, .difficulty-labels { --easy: #139584; --medium: #efaa23; --hard: #dd5240; }
+.difficulty-bar { display: flex; gap: 3px; height: 10px; border-radius: 3px; overflow: hidden; }
+.difficulty-bar span, .difficulty-labels p::before { background: var(--color); }
+.difficulty-bar span:first-child, .difficulty-labels p:first-child { --color: var(--easy); }
+.difficulty-bar span:nth-child(2), .difficulty-labels p:nth-child(2) { --color: var(--medium); }
+.difficulty-bar span:last-child, .difficulty-labels p:last-child { --color: var(--hard); }
+.difficulty-labels { font-size: 13px; margin-top: 14px; }
+.difficulty-labels p::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; }
+.difficulty-labels b { margin-left: 3px; }
+.rating-line {
+  position: relative;
+  height: 78px;
+  margin: 0 12px 16px;
+  background: repeating-linear-gradient(to bottom, #efefeb 0 1px, transparent 1px 25%);
+}
+.rating-line svg { width: 100%; height: 100%; overflow: visible; }
+.rating-line polyline { fill: none; stroke: #25814a; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.rating-line button {
+  position: absolute;
+  width: 24px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+.rating-line button::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #25814a;
+  border: 1px solid white;
+  border-radius: 50%;
+  transition: transform .2s, box-shadow .2s;
+}
+.rating-line button[aria-pressed="true"]::after { transform: scale(1.4); box-shadow: 0 0 0 4px #25814a22; }
+.contest-result { font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.contest-result b { color: #247344; }
+.contest-result { min-height: 2.5em; }
+.codechef { margin-top: 18px; }
+@supports (animation-timeline: view()) {
+  .difficulty-bar { transform-origin: left; animation: progress linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  .rating-line svg { animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}
+@media (max-width: 980px) {
+  .coding-grid { gap: 18px; }
+  .coding-card { padding: 18px; }
+  .metrics, .contest-result, .difficulty-labels { font-size: 12px; }
+  .tech-grid button { font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .about-intro, .tech-stack, .coding-grid { grid-template-columns: 1fr; gap: 22px; }
+  .about-block { margin-top: 34px; padding-top: 28px; }
+  .coding-heading { flex-wrap: wrap; }
+  .tech-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .tech-grid button { font-size: 11px; padding-block: 12px; }
+  .tech-grid img { width: 25px; height: 25px; }
+  .tech-detail { min-height: 215px; align-items: start; }
+  .tech-detail p, .about-text p { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .tech-grid button { font-size: clamp(10px, 2.8vw, 11px); }
+  .coding-card { padding: 16px 13px; }
+  .metrics { gap: 5px; font-size: 11px; }
+  .rating-line button { width: 19px; }
+  .contest-result { gap: 5px; }
+  .contest-result span:first-child { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-grid button:hover img, .tech-grid button[aria-pressed="true"] img { transform: none; }
+}

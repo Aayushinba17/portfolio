@@ -10,42 +10,66 @@ export const HERO = {
 
 export const ABOUT = {
   paragraphs: [
-    "I’m pursuing a B.Tech in Information Technology at IIIT Allahabad. I like working across the stack, from sketching a screen in Figma to designing the API and database behind it.",
-    "I practice data structures and algorithms on LeetCode, Codeforces and CodeChef. In recFusion, I’ve been exploring how collaborative filtering and matrix factorization can improve recommendations.",
+    "I build full-stack applications and experiment with machine learning. For recFusion, I compared eight models to see which ones ranked movies most accurately for each user.",
+    "I practice data structures and algorithms in C++. In my game engine, I used sparse sets to look up an entity’s components while keeping them close together in memory.",
   ],
-  skills: ['TypeScript', 'Python', 'C++', 'React', 'Electron', 'WebRTC', 'Node.js', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Git', 'Figma'],
+  skills: [
+    ['C++', 'cplusplus', 'I used sparse sets to map entity IDs to packed component arrays in the game engine.'],
+    ['Python', 'python', 'I use Python to compare recommendation models, analyze annual reports and build tools for Aegis.'],
+    ['TypeScript', 'typescript', 'I model session state and the messages exchanged between desktop clients in GlyphConnect.'],
+    ['React', 'react', 'I built the GlyphConnect desktop interface and the analytics dashboard for InsightLedger+.'],
+    ['Node.js', 'nodedotjs', 'The GlyphConnect signaling server connects peers before they start sharing screens.'],
+    ['FastAPI', 'fastapi', 'I exposed company scores, comparisons and industry rankings through 13 REST endpoints.'],
+    ['PostgreSQL', 'postgresql', 'I used PostgreSQL for remote session records and to persist Aegis’s sandbox data.'],
+    ['MongoDB', 'mongodb', 'I store extracted annual report insights alongside financial metrics in MongoDB Atlas.'],
+    ['Electron', 'electron', 'I packaged the remote desktop client as a cross-platform app with screen sharing and recording.'],
+    ['WebRTC', 'webrtc', 'I separated screen sharing and file transfer so users can send a file while a session is running.'],
+    ['Jupyter', 'jupyter', 'I compared eight movie recommendation models using experiments and plots in Jupyter notebooks.'],
+    ['Streamlit', 'streamlit', 'I built a chat interface where users can review and approve proposed updates before Aegis acts.'],
+    ['CMake', 'cmake', 'I configured the C++20 build for the engine demo, including its movement, combat and rendering systems.'],
+    ['Gemini', 'googlegemini', 'I used Gemini to extract structured insights from annual reports for InsightLedger+.'],
+    ['Git', 'git', 'I use Git to manage changes across projects. I also merged seven pull requests during GirlScript Summer of Code.'],
+    ['Figma', 'figma', 'I design interface mockups and visual assets for campus events and student startup pitches.'],
+  ],
 };
 
 export const EXPERIENCES = [
   {
     id: 'exp-1',
-    period: 'Dec 2025 — April 2026',
+    period: 'Dec 2025 – Apr 2026',
     title: 'DESIS Ascend Educare Mentee',
-    org: 'DE Shaw India Pvt. Ltd.',
-    desc: "I worked on full-stack projects, reviewed code and attended technical workshops led by D. E. Shaw engineers.",
+    org: 'D. E. Shaw & Co.',
+    desc: 'I was selected among the top 35 second-year participants from over 15,000 applicants. I worked through engineering problems with mentors in sessions on system architecture, databases and financial technology.',
+    skills: ['C++', 'Data structures', 'System architecture', 'DBMS'],
   },
   {
     id: 'exp-2',
-    period: 'Oct 2025 — Present',
-    title: 'Member — Design Wing',
+    period: 'Oct 2025 – Present',
+    title: 'Design Wing Member',
     org: 'Google Developer Groups, IIITA',
-    desc: "I design interface mockups for student startup pitches and create visual identities for campus events.",
+    desc: 'I designed visual identities and digital campaigns for more than five tech initiatives. I also create interface mockups for student startup pitches.',
+    skills: ['Figma', 'UI design', 'Brand identity'],
   },
   {
     id: 'exp-3',
-    period: 'Oct 2025 — Present',
-    title: 'Member — Design Wing',
-    org: 'Club Of Professionals, IIITA',
-    desc: "I create event graphics and work with developers to turn student project mockups into working interfaces.",
+    period: 'Oct 2025 – Present',
+    title: 'Design Wing Executive',
+    org: 'Club of Professionals, IIITA',
+    desc: 'I led visual design and digital outreach for more than seven campus events, creating a consistent visual identity across event materials.',
+    skills: ['Adobe Creative Suite', 'Event design', 'Digital outreach'],
   },
 ];
 
 export const PROJECTS = [
   {
     id: 'glyph',
+    screenshots: [
+      { src: '/projects/guest.webp', caption: 'Remote access dashboard' },
+      { src: '/projects/glyph.webp', caption: 'Sign-in screen' },
+    ],
     title: 'GlyphConnect',
     category: 'Desktop application',
-    tags: ['Electron', 'TypeScript', 'WebRTC', 'Node.js', 'PostgreSQL'],
+    tags: ['Electron', 'React', 'TypeScript', 'WebRTC', 'Node.js', 'PostgreSQL'],
     desc: 'Two people can share screens, control a remote desktop, exchange files and chat in a cross-platform app.',
     github: 'https://github.com/Aayushinba17/Parallax',
     steps: [
@@ -56,6 +80,10 @@ export const PROJECTS = [
   },
   {
     id: 'ledger',
+    screenshots: [
+      { src: '/projects/company.webp', caption: 'ITC company analysis' },
+      { src: '/projects/ledger.webp', caption: 'Research homepage' },
+    ],
     title: 'InsightLedger+',
     category: 'Equity research',
     tags: ['Python', 'FastAPI', 'React', 'Gemini', 'MongoDB Atlas'],
@@ -70,10 +98,13 @@ export const PROJECTS = [
   },
   {
     id: 'aegis',
+    screenshots: [
+      { src: '/projects/approval.webp', caption: 'Reviewing a placement update in the sandbox' },
+    ],
     title: 'Aegis',
     category: 'Developer tools',
-    tags: ['Python', 'MCP', 'PostgreSQL'],
-    desc: 'A personal assistant for tracking job applications and testing calendar and email workflows in a sandbox.',
+    tags: ['Python', 'Streamlit', 'MCP', 'PostgreSQL'],
+    desc: 'An assistant that tracks job applications and asks for approval before sensitive actions in a sandbox.',
     github: 'https://github.com/Aayushinba17/Aegis',
     steps: [
       ['Request', 'The browser and terminal clients can send requests to the same set of MCP tools.'],
@@ -83,10 +114,15 @@ export const PROJECTS = [
   },
   {
     id: 'fusion',
+    screenshots: [
+      { src: '/projects/06-37-0.webp', caption: 'Recommendation models compared by NDCG@10' },
+      { src: '/projects/06-33-0.webp', caption: 'BPR training loss and validation performance' },
+      { src: '/projects/06-16-0.webp', caption: 'Latent factors, ranking quality and training time' },
+    ],
     title: 'recFusion',
     category: 'Machine learning',
-    tags: ['Python', 'Jupyter', 'Recommendation systems'],
-    desc: 'A series of experiments exploring how different recommendation models rank items for a user.',
+    tags: ['Python', 'Jupyter', 'SVD', 'BPR'],
+    desc: 'I compared eight movie recommendation models across 492 users, from popularity baselines to matrix factorization.',
     github: 'https://github.com/Aayushinba17/recFusion',
     steps: [
       ['Baseline', 'The first model ranks items by popularity to establish a reference for the other approaches.'],
@@ -96,10 +132,14 @@ export const PROJECTS = [
   },
   {
     id: 'engine',
+    screenshots: [
+      { src: '/projects/ecs-spawn.webp', caption: 'System registration and entity creation' },
+      { src: '/projects/ecs-tick.webp', caption: 'Final simulation frame and player state' },
+    ],
     title: 'ECS Game Engine',
     category: 'Systems programming',
-    tags: ['C++20', 'CMake', 'Sparse sets'],
-    desc: 'A dependency-free entity-component system for games, with a focus on data layout and efficient iteration.',
+    tags: ['C++20', 'CMake', 'ECS', 'Sparse sets'],
+    desc: 'A C++ game engine that uses sparse sets to store components and update entities efficiently.',
     github: 'https://github.com/Aayushinba17/ECS-Engine-Game',
     steps: [
       ['Entities', 'Each entity has an ID that connects it to its components.'],

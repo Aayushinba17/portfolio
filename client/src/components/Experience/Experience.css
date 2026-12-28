@@ -1,17 +1,68 @@
 #experience, #contact { background: var(--paper); }
-.split {
+.timeline {
+  list-style: none;
+  margin-top: 44px;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--line);
+}
+.experience-item {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 35% 1fr;
   gap: 32px;
+  padding-left: 36px;
 }
-.experience-item + .experience-item {
-  margin-top: 28px;
-  border-top: 1px solid var(--line);
-  padding-top: 28px;
+.experience-item + .experience-item { margin-top: 42px; }
+.experience-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--orange);
+  background: var(--paper);
+  transition: background-color .25s, box-shadow .25s;
 }
-.experience-item p { color: var(--muted); }
-.experience-item .period { font: 14px/1.6 var(--mono); color: var(--accent); margin-bottom: 8px; }
-.experience-item .org { margin: 4px 0 12px; color: var(--ink); font-weight: 500; }
+.experience-item:hover::before, .experience-item:first-child::before {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px #ff56251a;
+}
+.period { font: 500 13px/1.65 var(--mono); color: var(--accent); margin-bottom: 9px; }
+.experience-meta h3 { font-size: clamp(20px, 1.9vw, 25px); }
+.experience-role h4 { font-size: 19px; letter-spacing: -.025em; line-height: 1.4; }
+.experience-role p { margin: 10px 0 15px; color: var(--muted); max-width: 68ch; }
+.experience-role .stack li { background: white; border: 1px solid var(--line); }
+@supports (animation-timeline: view()) {
+  .timeline::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    inset-block: 10px;
+    width: 1px;
+    background: var(--orange);
+    transform-origin: top;
+    animation: progress linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 55%;
+  }
+}
 @media (max-width: 760px) {
-  .split { grid-template-columns: 1fr; gap: 24px; }
+  .timeline { margin-top: 30px; }
+  .experience-item { grid-template-columns: 1fr; gap: 8px; padding-left: 26px; }
+  .experience-role h4 { font-size: 16px; }
+  .experience-role p { font-size: 15px; }
+  .experience-item + .experience-item { margin-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline::after { display: none; }
 }

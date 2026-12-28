@@ -2,26 +2,12 @@ import React, { useState } from 'react';
 import { PROJECTS, HERO } from '../../constants/data';
 import Icon from '../common/Icon';
 import ProjectCard from './ProjectCard';
+import ScreenshotViewer from './ScreenshotViewer';
 import './Projects.css';
 
 export default function Projects() {
-  const [index, setIndex] = useState(0);
-  const project = PROJECTS[index];
+  const [preview, setPreview] = useState(null);
   const github = HERO.socials.find(social => social.id === 'github');
-
-  function navigate(event) {
-    const keys = {
-      ArrowRight: (index + 1) % PROJECTS.length,
-      ArrowLeft: (index + PROJECTS.length - 1) % PROJECTS.length,
-      Home: 0,
-      End: PROJECTS.length - 1,
-    };
-    const next = keys[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    setIndex(next);
-    event.currentTarget.children[next].focus();
-  }
 
   return (
     <section id="projects">
@@ -29,22 +15,16 @@ export default function Projects() {
         <div className="projects-header">
           <h2>Selected projects</h2>
           <a href={github.href + '?tab=repositories'} target="_blank" rel="noreferrer">
-            GitHub <Icon name="external" size={16} />
+            <Icon name="github" size={19} /> GitHub <Icon name="external" size={15} />
           </a>
         </div>
-        <div className="project-tabs" role="tablist" aria-label="Projects" onKeyDown={navigate}>
-          {PROJECTS.map(({ id, title }, i) => (
-            <button key={id} role="tab" id={id + '-tab'} aria-controls="project-panel"
-              aria-selected={index === i} tabIndex={index === i ? 0 : -1}
-              onClick={() => setIndex(i)}>
-              {title}
-            </button>
+        <div className="project-grid">
+          {PROJECTS.map(project => (
+            <ProjectCard key={project.id} project={project} onPreview={() => setPreview(project)} />
           ))}
         </div>
-        <div id="project-panel" role="tabpanel" aria-labelledby={project.id + '-tab'}>
-          <ProjectCard key={project.id} project={project} />
-        </div>
       </div>
+      {preview && <ScreenshotViewer project={preview} onClose={() => setPreview(null)} />}
     </section>
   );
 }

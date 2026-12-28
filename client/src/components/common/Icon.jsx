@@ -1,6 +1,9 @@
 import React from 'react';
 
 const paths = {
+  left: 'M15 5l-7 7 7 7',
+  right: 'M9 5l7 7-7 7',
+  expand: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
   down: 'M12 4v16m-7-7 7 7 7-7',
   up: 'M12 20V4m-7 7 7-7 7 7',
   external: 'M5 19 19 5M6 5h13v13',
